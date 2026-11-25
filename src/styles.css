@@ -587,6 +587,7 @@ button { color:inherit; }
 .small-story-photo > img { position:absolute; max-width:none; object-fit:cover; width:119.23%; height:117.65%; left:-3.84%; top:-.87%; }
 .small-story:nth-child(2) .small-story-photo > img { width:146.14%; left:-4.45%; top:-2.05%; }
 .small-story:nth-child(3) .small-story-photo > img { width:111.78%; height:254.64%; left:-5.97%; top:-77.57%; }
+.small-story.is-backstage-story .small-story-photo > img { width:100%; height:100%; left:0; top:0; object-fit:cover; object-position:center 24%; }
 .notices-grid .photo-card:nth-child(1) .photo-card-image { width:120.27%; height:135.14%; left:-15.76%; top:-10.11%; }
 .notices-grid .photo-card:nth-child(2) .photo-card-image { width:115.68%; height:129.97%; left:-10.08%; top:0; }
 .notices-grid .photo-card:nth-child(3) .photo-card-image { width:111.08%; height:124.81%; left:-5.41%; top:-8.15%; }

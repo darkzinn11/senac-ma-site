@@ -55,7 +55,7 @@ export function News() {
           <h3 className={main.title.length > 70 ? 'is-long' : undefined}>{main.title}</h3>{main.excerpt && <p>{main.excerpt}</p>}
         </div>
       </a> : <div className="main-story is-placeholder" aria-hidden="true" />}
-      <div className="secondary-stories">{main ? remaining.map(story => <a className="small-story" href={story.href || links.news} key={story.href + story.title}>
+      <div className="secondary-stories">{main ? remaining.map(story => <a className={`small-story${story.href?.includes('iii-backstage-da-moda-encerra-celebracoes-dos-80-anos-do-senac-maranhao') ? ' is-backstage-story' : ''}`} href={story.href || links.news} key={story.href + story.title}>
         <div className="small-story-photo"><StoryPhoto src={story.cover} /></div>
         <div><span className="news-tag" style={{ backgroundColor:story.color }}>{story.category}</span><h3>{story.title}</h3></div>
       </a>) : [0,1,2].map(n => <div className="small-story is-placeholder" key={n} aria-hidden="true"><div className="small-story-photo" /></div>)}</div>

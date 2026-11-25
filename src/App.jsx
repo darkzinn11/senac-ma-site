@@ -4,6 +4,7 @@ import { Footer } from './components/ContentSections';
 import Home from './components/Home';
 import PortalPages from './components/PortalPages';
 import SearchResults from './components/SearchResults';
+import NewsPreview from './components/NewsPreview';
 import AccessibilityMenu from './components/AccessibilityMenu';
 import { ActionLink } from './components/Ui';
 import { SiteDataProvider } from './api/SiteData';
@@ -14,7 +15,7 @@ import { isFilePath, localHref, normalizePath } from './data/portalRoutes';
 
 // Rotas temporariamente indisponíveis; remova da lista quando forem liberadas.
 const inactiveRoutes = new Set(['/solicite-uma-visita/', '/para-sua-empresa/aprendizagem/']);
-const localRoutes = ['/', '/pesquisa/'];
+const localRoutes = ['/', '/pesquisa/', '/previa-noticia/'];
 const isLocalRoute = path => localRoutes.includes(path);
 const currentRoute = () => normalizePath(appPath(window.location.pathname));
 const MAX_REDIRECTS = 6;
@@ -160,6 +161,7 @@ export default function App() {
     const page = view.page;
     if (view.route === '/') applySeo({ path: '/' });
     else if (view.route === '/pesquisa/') applySeo({ title: 'Pesquisa', path: view.route, noindex: true });
+    else if (view.route === '/previa-noticia/') applySeo({ title: 'Pré-visualização', path: view.route, noindex: true });
     else if (view.status === 'ready' && page) applySeo({ title: page.seoTitle || page.title, description: page.seoDescription || page.excerpt, path: view.route });
     else if (view.status === 'gone') applySeo({ title: 'Conteúdo removido', path: view.route, noindex: true });
     else if (view.status === 'error') applySeo({ title: 'Página indisponível', path: view.route, noindex: true });
@@ -185,6 +187,7 @@ export default function App() {
   if (!active || (slow && !shown)) {
     main = <PageSkeleton />;
   } else if (active.route === '/') main = <Home />;
+  else if (active.route === '/previa-noticia/') main = <NewsPreview />;
   else if (active.route === '/pesquisa/') main = <SearchResults query={new URLSearchParams(window.location.search).get('s') || ''} />;
   else if (active.status === 'error') main = <Message title="Não foi possível carregar a página" role="alert">
     <p>O serviço de conteúdo do Senac Maranhão não respondeu. Verifique sua conexão e tente novamente.</p>

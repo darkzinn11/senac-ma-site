@@ -3,7 +3,6 @@ import { ArrowLeft, ArrowRight, ArrowRight2 as ArrowUpRight, Book as BookOpen, C
 import { isCatalog, isNews, isNotices, localHref } from '../data/portalRoutes';
 import { asset, links } from '../data/content';
 import { publicUrl, routeHref } from '../data/basePath';
-import { headingCase, sentenceCase } from '../utils/sentenceCase';
 import { courseVisual } from '../data/courseVisuals';
 import { courseStatus } from '../data/courseApi';
 import useAsync from '../api/useAsync';
@@ -142,11 +141,11 @@ function AdministrationRegionalPage({page}) {
     return [...doc.body.querySelectorAll(':scope > h2')].map(heading=>{
       const grid=heading.nextElementSibling?.classList.contains('prose-card-grid')?heading.nextElementSibling:null;
       const cards=grid?[...grid.querySelectorAll(':scope > .prose-card')].map(card=>{
-        const title=headingCase(cleanTitle(card.querySelector('h3')?.textContent));
+        const title=cleanTitle(card.querySelector('h3')?.textContent);
         card.querySelector('h3')?.remove();
         return {title,html:card.innerHTML};
       }):[];
-      return {title:headingCase(cleanTitle(heading.textContent)),cards};
+      return {title:cleanTitle(heading.textContent),cards};
     }).filter(section=>section.cards.length);
   },[page.html]);
   const related=useAsync(async()=>(await listChildPages('/institucional/'))
@@ -440,6 +439,11 @@ function NoticeDetailPage({page}) {
     </header>
     <div className="notice-detail-layout">
       <article className="notice-detail-main">
+        {page.originalNotice&&<section className="notice-detail-related" aria-labelledby="notice-original-title">
+          <div><h2 id="notice-original-title">Aditivo do edital original</h2>
+            <p>Nº {page.originalNotice.number}/{page.originalNotice.year} · {page.originalNotice.title}</p></div>
+          <a href={page.originalNotice.path}>Consultar edital original <ArrowRight size={18} variant="Linear" color="currentColor"/></a>
+        </section>}
         <section className="notice-detail-summary">
           <h2>Informações do {isResult?'resultado':'documento'}</h2>
           {paragraphs.length ? paragraphs.map((block,index)=><p key={index}>{block.text}</p>)
@@ -452,6 +456,13 @@ function NoticeDetailPage({page}) {
             <span className="notice-document-icon"><FileText size={25} variant="Bold" color="currentColor"/></span>
             <span className="notice-document-copy"><strong>{item.label||('Documento '+(index+1))}</strong><small>{/\.pdf($|\?)/i.test(item.href)?'Documento oficial em PDF':'Documento oficial'}</small></span>
             <span className="notice-document-action">Abrir documento <ArrowRight size={18} variant="Linear" color="currentColor"/></span>
+          </a>)}</div>
+        </section>}
+        {!!page.addenda?.length&&<section className="notice-detail-addenda" aria-labelledby="notice-addenda-title">
+          <div className="notice-detail-section-heading"><div><h2 id="notice-addenda-title">Aditivos deste edital</h2>
+            <p>Publicações complementares vinculadas a este edital</p></div></div>
+          <div className="notice-detail-addenda-list">{page.addenda.map(item=><a key={item.id} href={item.path}>
+            <span>Termo aditivo · Nº {item.number}/{item.year}</span><strong>{item.title}</strong><ArrowRight size={18} variant="Linear" color="currentColor"/>
           </a>)}</div>
         </section>}
       </article>

@@ -1,6 +1,5 @@
 import { sanitizeHtml } from './Html';
 import { shapeContent } from './contentShape';
-import { sentenceCase } from '../utils/sentenceCase';
 
 export const contentText = node => (node?.textContent || '').replace(/\s+/g, ' ').trim();
 export const contentKey = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -42,7 +41,7 @@ export function informationContent(html, { extractContact = true, path = '' } = 
   for (const node of body.children) {
     if (topLevel.test(node.tagName)) {
       if (current.html) sections.push(current);
-      current = { title:sentenceCase(contentText(node)), id:`informacoes-${sections.length + 1}`, html:'' };
+      current = { title:contentText(node), id:`informacoes-${sections.length + 1}`, html:'' };
     } else current.html += node.outerHTML;
   }
   if (current.html) sections.push(current);
@@ -125,7 +124,7 @@ function formatProjectOutline(body) {
     while(stack.length<depth && stack.at(-1).lastElementChild){const list=doc.createElement('ol');list.setAttribute('role','list');stack.at(-1).lastElementChild.appendChild(list);stack.push(list);}
     const item=doc.createElement('li');
     if(match){const number=doc.createElement('span');number.className='info-outline-number';number.textContent=match[1];item.appendChild(number);}
-    item.appendChild(doc.createTextNode(sentenceCase(match?match[2]:line)));
+    item.appendChild(doc.createTextNode(match?match[2]:line));
     stack.at(-1).appendChild(item);
   });
   heading.textContent='Sumário do projeto';

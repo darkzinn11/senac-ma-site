@@ -1,7 +1,7 @@
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import DOMPurify from 'dompurify';
 import { mediaUrl } from '../api/client';
-import { headingCase, sentenceCase } from '../utils/sentenceCase';
+import GalleryLightbox from './GalleryLightbox';
 
 // O HTML dos conteúdos (notícias, páginas, cursos) vem da API já sanitizado (bluemonday). Mesmo assim ele é
 // sanitizado de novo aqui (defesa em profundidade: a API pode mudar, e o conteúdo é de editores) com DOMPurify
@@ -14,6 +14,14 @@ function installHooks() {
   DOMPurify.addHook('afterSanitizeAttributes', node => {
     if (node.tagName === 'IMG') {
       node.removeAttribute('srcset'); node.removeAttribute('sizes');
+      const cropPositions = /^(?:0|5|10|15|20|25|30|35|40|45|50|55|60|65|70|75|80|85|90|95|100)$/;
+      for (const axis of ['x', 'y']) {
+        const key = `data-crop-${axis}`;
+        const value = node.getAttribute(key);
+        if (value !== null && !cropPositions.test(value)) node.removeAttribute(key);
+      }
+      const cropFit = node.getAttribute('data-crop-fit');
+      if (cropFit !== null && cropFit !== 'cover' && cropFit !== 'contain') node.removeAttribute('data-crop-fit');
       const src = node.getAttribute('src') || '';
       // Imagem do WordPress antigo: o site não pode depender do ma.senac.br; some em vez de quebrar.
       if (!src || WP_HOST.test(src) || !/^(\/(?!\/)|https:\/\/|data:image\/)/i.test(src)) { node.parentNode?.removeChild(node); return; }
@@ -33,7 +41,7 @@ export const sanitizeHtml = (html) => {
   installHooks();
   return DOMPurify.sanitize(String(html || ''), {
     USE_PROFILES: { html: true }, FORBID_TAGS: ['style', 'form', 'input', 'button', 'iframe', 'object', 'embed', 'svg', 'math'],
-    FORBID_ATTR: ['style', 'srcdoc', 'formaction'], ALLOW_DATA_ATTR: false, ADD_ATTR: ['target'],
+    FORBID_ATTR: ['style', 'srcdoc', 'formaction'], ALLOW_DATA_ATTR: false, ADD_ATTR: ['target', 'data-crop-x', 'data-crop-y', 'data-crop-fit'],
   });
 };
 
@@ -94,11 +102,10 @@ export function markCaptions(doc) {
 
 export default function Html({ html, className = 'inner-prose' }) {
   const ref = useRef(null);
+  const [lightbox, setLightbox] = useState(null);
   const safe = useMemo(() => {
     const sanitized = sanitizeHtml(html);
     const doc = new DOMParser().parseFromString(sanitized, 'text/html');
-    const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
-    for (let node = walker.nextNode(); node; node = walker.nextNode()) node.nodeValue = (/^H[1-6]$/.test(node.parentElement?.closest('h1,h2,h3,h4,h5,h6')?.tagName || '') ? headingCase : sentenceCase)(node.nodeValue);
     markCaptions(doc);
     return doc.body.innerHTML;
   }, [html]);
@@ -106,10 +113,45 @@ export default function Html({ html, className = 'inner-prose' }) {
     const root = ref.current;
     if (!root) return undefined;
     const onError = event => { if (event.target?.tagName === 'IMG') hideBrokenImage(event.target); };
+    const openImage = image => {
+      if (!image || !root.contains(image)) return;
+      const gallery = image.closest('.gallery');
+      const images = [...(gallery?.querySelectorAll('img') || [])].filter(item => !item.hidden && (item.currentSrc || item.src)).map(item => ({
+        src: item.currentSrc || item.src,
+        alt: item.alt || '',
+        caption: item.closest('figure')?.querySelector('figcaption')?.textContent?.trim() || '',
+      }));
+      const index = [...(gallery?.querySelectorAll('img') || [])].filter(item => !item.hidden).indexOf(image);
+      if (images.length) setLightbox({ images, index, trigger: image });
+    };
+    const onClick = event => {
+      if (!(event.target instanceof Element)) return;
+      openImage(event.target.closest('.gallery img'));
+    };
+    const onKeyDown = event => {
+      if ((event.key !== 'Enter' && event.key !== ' ') || !(event.target instanceof HTMLImageElement)) return;
+      if (!event.target.closest('.gallery')) return;
+      event.preventDefault();
+      openImage(event.target);
+    };
     root.addEventListener('error', onError, true);
+    root.addEventListener('click', onClick);
+    root.addEventListener('keydown', onKeyDown);
+    root.querySelectorAll('.gallery img').forEach(img => {
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', img.alt ? `Ampliar imagem: ${img.alt}` : 'Ampliar imagem');
+    });
     root.querySelectorAll('img').forEach(img => { if (img.complete && img.naturalWidth === 0) hideBrokenImage(img); });
-    return () => root.removeEventListener('error', onError, true);
+    return () => {
+      root.removeEventListener('error', onError, true);
+      root.removeEventListener('click', onClick);
+      root.removeEventListener('keydown', onKeyDown);
+    };
   }, [safe]);
   // eslint-disable-next-line react/no-danger
-  return <div ref={ref} className={className} dangerouslySetInnerHTML={{ __html: safe }} />;
+  return <>
+    <div ref={ref} className={className} dangerouslySetInnerHTML={{ __html: safe }} />
+    {lightbox && <GalleryLightbox gallery={lightbox} onClose={() => setLightbox(null)} />}
+  </>;
 }
