@@ -56,7 +56,7 @@ const details = {
     aside:{title:'Estude de onde estiver',text:'Consulte a oferta, os requisitos e as condições de matrícula na plataforma de cursos a distância do Senac.'},
   },
   '/psg/': {
-    image:'79629.png', split:true, tag:'Gratuidade',
+    image:'79629.png', split:true,
     description:'Conheça o Programa Senac de Gratuidade e consulte a programação de formação profissional gratuita.',
     actions:[{label:'Consultar editais PSG',href:'/editais-psg/',primary:true},{label:'Consultar resultados',href:'/resultados-psg/'}],
   },
@@ -66,34 +66,34 @@ const STEP_ICONS=[Teacher,Book1,DocumentText];
 const stepsTitle=path=>path==='/cadastro-de-interesse/'||path==='/psg/'?'Como funciona':path==='/cursos-a-distancia/'?'Opções de formação':'Como participar';
 
 function PsgContent() {
-  return <div className="psg-content">
-    <section className="psg-overview" aria-labelledby="psg-about-title">
-      <div className="psg-overview-copy">
-        <h2 id="psg-about-title">O que é o PSG?</h2>
-        <p>O Programa Senac de Gratuidade oferece cursos gratuitos de formação inicial e continuada e cursos técnicos de nível médio, ampliando o acesso à educação profissional.</p>
-        <a className="psg-inline-link" href="https://www.portal-psg.ma.senac.br/#/programa-senac-de-gratuidade">Conheça o programa <ArrowRight size={19} color="currentColor" aria-hidden="true"/></a>
-      </div>
-      <aside className="psg-audience">
-        <h3>Para quem é o programa?</h3>
-        <p>O PSG é voltado a pessoas de baixa renda, incluindo estudantes e egressos da educação básica e trabalhadores empregados ou desempregados.</p>
-        <p>Os critérios de participação e os documentos necessários devem ser conferidos no edital de cada seleção.</p>
-      </aside>
-    </section>
+  return (
+    <div className="psg-guide">
+      <section aria-labelledby="psg-about">
+        <h2 id="psg-about">Sobre o programa</h2>
+        <div>
+          <p>O Programa Senac de Gratuidade oferece cursos gratuitos de formação inicial e continuada e cursos técnicos de nível médio para pessoas de baixa renda.</p>
+          <p>Podem participar estudantes, pessoas que já concluíram a educação básica e trabalhadores, empregados ou desempregados, conforme os critérios do edital de cada curso.</p>
+        </div>
+      </section>
 
-    <section className="psg-participation" aria-labelledby="psg-steps-title">
-      <div className="psg-section-heading"><h2 id="psg-steps-title">Como participar</h2><p>Consulte as oportunidades disponíveis e acompanhe cada etapa da seleção.</p></div>
-      <ol className="psg-steps">
-        <li><span className="psg-step-number" aria-hidden="true">1</span><div><h3>Consulte os editais</h3><p>Confira os cursos, as unidades, os prazos e as regras da seleção.</p><a className="psg-inline-link" href={routeHref('/editais-psg/')}>Ver editais <ArrowRight size={19} color="currentColor" aria-hidden="true"/></a></div></li>
-        <li><span className="psg-step-number" aria-hidden="true">2</span><div><h3>Faça sua inscrição</h3><p>Leia as orientações do edital e siga as instruções de inscrição da seleção escolhida.</p><a className="psg-inline-link" href={routeHref('/editais-psg/')}>Ver orientações no edital <ArrowRight size={19} color="currentColor" aria-hidden="true"/></a></div></li>
-        <li><span className="psg-step-number" aria-hidden="true">3</span><div><h3>Acompanhe o resultado</h3><p>Consulte os resultados e comunicados para saber os próximos passos.</p><a className="psg-inline-link" href={routeHref('/resultados-psg/')}>Ver resultados <ArrowRight size={19} color="currentColor" aria-hidden="true"/></a></div></li>
-      </ol>
-      <div className="psg-notice"><InfoCircle size={24} variant="Bulk" color="currentColor" aria-hidden="true"/><p>As vagas e as condições de participação variam conforme o edital. Antes de se inscrever, confira os requisitos e os prazos da seleção.</p></div>
-    </section>
-    <section className="psg-more" aria-labelledby="psg-more-title">
-      <div><h2 id="psg-more-title">Acompanhe as oportunidades</h2><p>Acesse os editais e encontre as informações da próxima seleção.</p></div>
-      <ActionLink href={routeHref('/editais-psg/')} arrow>Consultar editais PSG</ActionLink>
-    </section>
-  </div>;
+      <section aria-labelledby="psg-enrollment">
+        <h2 id="psg-enrollment">Como se inscrever</h2>
+        <div>
+          <p>Consulte os <a href={routeHref(links.notices)}>editais do PSG</a> para encontrar um curso na sua unidade. Confira os requisitos, os documentos e o prazo para se inscrever.</p>
+          <p>Durante o prazo de inscrição, preencha seu cadastro no portal. As vagas seguem a ordem de inscrição prevista no edital.</p>
+          <ActionLink href={links.psgSignup} target="_blank" rel="noopener noreferrer" arrow>Fazer pré-inscrição</ActionLink>
+          <p className="psg-apprenticeship"><strong>Aprendizagem Profissional Comercial</strong><br/>Nessa modalidade, a empresa faz a inscrição do aprendiz.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="psg-results">
+        <h2 id="psg-results">Resultado e matrícula</h2>
+        <div>
+          <p>Depois do encerramento das inscrições, consulte o <a href={routeHref(links.results)}>resultado da seleção</a>. Se você for convocado, leve os documentos exigidos à unidade indicada no edital para concluir a matrícula.</p>
+        </div>
+      </section>
+    </div>
+  );
 }
 
 // Páginas de serviço no mesmo formato da página do curso: banner com foto, selo, dados-chave e ações;
@@ -111,18 +111,18 @@ export default function ServiceDetails({page}) {
       <div className={'course-page-banner'+(data.split?' is-split':'')}>
         <img className="course-page-banner-image" src={asset(data.image)} alt="" loading="eager" decoding="async"/>
         <div className="course-page-hero-copy">
-          <div className="course-page-tags"><span className="course-badge">{data.tag}</span></div>
+          {data.tag&&<div className="course-page-tags"><span className="course-badge">{data.tag}</span></div>}
           <h1 className={page.title.length>60?'is-long':undefined}>{page.title}</h1>
-          <p className="course-page-lead">{noFinalPeriod(data.description)}</p>
+          {data.description&&<p className="course-page-lead">{noFinalPeriod(data.description)}</p>}
           {data.facts&&<ul className="course-page-facts" aria-label="Informações do serviço">
             {data.facts.map(([label,value,icon])=>{const FactIcon=FACT_ICONS[icon];return <li className="course-page-fact" key={label}>
               <FactIcon size={22} variant="Bulk" color="currentColor" aria-hidden="true"/><span><small>{label}</small><strong>{value}</strong></span>
             </li>})}
           </ul>}
-          <div className="service-hero-actions">
+          {main&&<div className="service-hero-actions">
             <ActionLink href={main.href} arrow>{main.label}</ActionLink>
             {others[0]&&<a className="button service-hero-secondary" href={others[0].href}>{others[0].label}<ArrowRight size={18} variant="Linear" color="currentColor"/></a>}
-          </div>
+          </div>}
         </div>
       </div>
     </header>
