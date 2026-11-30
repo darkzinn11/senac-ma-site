@@ -13,7 +13,7 @@ import './quickAccess.css';
 const fallbackShortcuts = [
   { title:'Cursos presenciais', detail:'Consulte as turmas', href:links.courses, icon:Book1 },
   { title:'Cursos a distância', detail:'Aprenda de onde estiver', href:'https://www.ead.senac.br/', icon:Monitor },
-  { title:'Bolsas e gratuidade', detail:'Conheça o PSG', href:'https://www.portal-psg.ma.senac.br/#/programa-senac-de-gratuidade', icon:BookSaved },
+  { title:'Bolsas e gratuidade', detail:'Conheça o PSG', href:links.psg, icon:BookSaved },
   { title:'Portal do aluno', detail:'Acesse sua área', href:links.student, icon:null },
   { title:'Nossas unidades', detail:'Encontre a mais próxima', href:links.units, icon:Location },
 ];
@@ -24,12 +24,25 @@ const iconByName = {
   home:HomeIcon, shop:Shop, teacher:Teacher, student:Teacher, document:DocumentText, file:DocumentText, link:Link21,
 };
 const isExternal = href => /^https?:\/\//i.test(href);
+const isPsgShortcut = item => {
+  const title = (item.title || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  return /portal-psg\.ma\.senac\.br/i.test(item.href || '')
+    || title.includes('programa senac de gratuidade')
+    || title.includes('bolsas e gratuidade');
+};
 
 export default function QuickAccess() {
   const state = useAsync(loadQuickLinks, []);
   const fromApi = state.status === 'ready' && state.data.length > 0;
   const shortcuts = fromApi
-    ? state.data.map(item => ({ title:item.title, detail:item.detail, href:item.href, icon:iconByName[item.icon] || Link21, newTab:item.newTab || isExternal(item.href) }))
+    ? state.data.map(item => {
+      const psgShortcut = isPsgShortcut(item);
+      return {
+        title:item.title, detail:item.detail, href:psgShortcut ? links.psg : item.href,
+        icon:iconByName[item.icon] || Link21,
+        newTab:psgShortcut ? false : item.newTab || isExternal(item.href),
+      };
+    })
     : fallbackShortcuts;
   const loading = state.status === 'loading';
   return <section className="quick-links section-block" aria-labelledby="quick-links-heading" aria-busy={loading}>
