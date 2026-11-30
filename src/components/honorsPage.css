@@ -1,0 +1,362 @@
+.honors-heading {
+  border-inline-start:4px solid var(--orange);
+  padding-inline-start:clamp(14px,2vw,24px);
+}
+.honors-heading h1 {
+  color:var(--blue);
+  font-size:clamp(32px,4.5vw,58px);
+  font-weight:900;
+  line-height:1.1;
+  letter-spacing:-.035em;
+  text-wrap:balance;
+}
+.honors-heading p {
+  margin-top:12px;
+  max-width:54ch;
+  color:#52677c;
+  font-size:clamp(16px,1.5vw,19px);
+  line-height:1.55;
+  text-wrap:pretty;
+}
+.honors-introduction {
+  width:fit-content;
+  max-width:68ch;
+  margin-top:26px;
+  padding:10px 16px;
+  border-radius:12px;
+  background:#e6f2ff;
+  font-size:14px;
+  line-height:1.55;
+}
+.honors-introduction > :last-child { margin-bottom:0; }
+.honors-collection { margin-top:clamp(28px,4vw,48px); }
+.honors-introduction + .honors-collection { margin-top:20px; }
+.honors-toolbar {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:end;
+  gap:16px 24px;
+  padding:18px 20px;
+  border-radius:18px;
+  background:white;
+}
+.honors-filters {
+  display:flex;
+  flex:1 1 640px;
+  flex-wrap:wrap;
+  gap:12px 16px;
+  min-width:0;
+}
+.honors-search {
+  flex:1 1 210px;
+  min-width:0;
+  max-width:460px;
+}
+.honors-filter { position:relative; flex:1 1 180px; min-width:0; }
+.honors-filter-year { flex:0 1 132px; }
+.honors-search label,
+.honors-filter > span,
+.honors-view > span {
+  display:block;
+  margin-bottom:7px;
+  color:var(--blue);
+  font-size:14px;
+  font-weight:800;
+}
+.honors-search .inner-search { min-width:0; border-radius:12px; }
+.honors-filter-trigger {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-height:48px;
+  width:100%;
+  padding:8px 12px;
+  border:1px solid #ccdce9;
+  border-radius:12px;
+  background:#fff;
+  color:#00284d;
+  font-size:15px;
+  text-align:start;
+}
+.honors-filter-trigger > span {
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.honors-filter-trigger[aria-expanded=true] { border-color:#82a9cc; }
+.honors-filter-trigger .icon { width:11px; height:8px; }
+.honors-filter-options {
+  position:absolute;
+  top:calc(100% + 8px);
+  inset-inline-start:0;
+  z-index:12;
+  width:max(100%, min(270px, calc(100vw - 68px)));
+  max-height:min(390px, 55dvh, var(--filter-space, 390px));
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+.honors-filter-options[data-above=true] {
+  top:auto;
+  bottom:calc(100% + 8px);
+}
+.honors-filter-year .honors-filter-options { width:100%; }
+.honors-filter-option {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-height:44px;
+  width:100%;
+  padding:10px 12px;
+  border:0;
+  border-radius:10.4px;
+  background:transparent;
+  color:#00284d;
+  text-align:start;
+  font-size:15px;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+.honors-filter-option[aria-selected=true] { color:var(--blue); font-weight:800; }
+.honors-filter-option svg { flex:none; }
+.honors-filter-option:focus-visible { outline-offset:-2px; }
+.honors-view-options {
+  display:flex;
+  gap:4px;
+  padding:3px;
+  border-radius:12px;
+  background:var(--page);
+}
+.honors-view-options button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:44px;
+  padding:6px 11px;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:var(--blue);
+  font-size:14px;
+  font-weight:800;
+}
+.honors-view-options button[aria-pressed=true] { background:var(--blue); color:white; }
+.honors-view-options button svg { flex:none; }
+.honors-results-bar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:48px;
+}
+.honors-result-count {
+  color:#52677c;
+  font-size:14px;
+  font-weight:700;
+}
+.honors-clear.button {
+  min-height:44px;
+  padding:6px 10px;
+  font-size:14px;
+  color:var(--blue);
+}
+.honors-grid { margin:0; padding:0; list-style:none; }
+.honors-grid.is-cards {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+}
+.honors-grid.is-mosaic { column-count:3; column-gap:22px; }
+.honors-grid.is-mosaic > * { break-inside:avoid; margin-bottom:22px; }
+.honors-grid > li { min-width:0; }
+.honors-card {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  height:100%;
+  min-width:0;
+  overflow:hidden;
+  border-radius:20px;
+  background:#00284d;
+  box-shadow:var(--shadow);
+}
+.honors-card > * { grid-area:1 / 1; }
+.honors-card-photo {
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:100%;
+  min-height:274px;
+  aspect-ratio:4 / 3;
+  overflow:hidden;
+  background:#08416f;
+  color:#e6f2ff;
+}
+.honors-card-photo img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.is-mosaic .honors-card-photo:has(img) { aspect-ratio:auto; }
+.is-mosaic .honors-card-photo img {
+  position:static;
+  min-height:274px;
+  height:auto;
+  max-height:460px;
+}
+.honors-card[href] .honors-card-photo::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(200deg,rgb(0 39 75 / 8%),rgb(0 39 75 / 27%));
+}
+.honors-card-copy {
+  position:relative;
+  align-self:end;
+  min-width:0;
+  padding:60px clamp(16px,2.2vw,32px) clamp(18px,2.2vw,32px);
+  color:white;
+}
+.honors-card[href] .honors-card-copy {
+  background:linear-gradient(to top,rgb(0 24 46 / 92%),rgb(0 24 46 / 78%) calc(100% - 49px),transparent);
+}
+.honors-card:not([href]) .honors-card-photo { background:#e6f2ff; }
+.honors-card h2 {
+  max-width:23ch;
+  font-size:clamp(22px,2.25vw,32px);
+  font-weight:900;
+  line-height:1.08;
+  letter-spacing:-.025em;
+  overflow-wrap:anywhere;
+  text-wrap:pretty;
+}
+.is-mosaic .honors-card h2 { font-size:clamp(21px,1.75vw,26px); }
+.honors-card p {
+  margin-top:5px;
+  color:#eef5fc;
+  font-size:14px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+@media (hover:hover) {
+  .honors-card[href]:hover { box-shadow:var(--shadow-hover); }
+  .honors-view-options button[aria-pressed=false]:hover { background:#e6f2ff; }
+}
+.honors-placeholder-title { width:74%; height:24px; }
+.honors-placeholder-summary { width:38%; height:16px; margin-top:8px; }
+.honors-state {
+  display:grid;
+  justify-items:center;
+  gap:12px;
+  padding:clamp(26px,5vw,58px) 20px;
+  background:white;
+  border-radius:24px;
+  text-align:center;
+  color:var(--blue);
+}
+.honors-grid ~ .honors-state { margin-top:24px; }
+.honors-state h2 { font-size:clamp(21px,2.4vw,28px); line-height:1.2; }
+.honors-state p { max-width:52ch; color:#52677c; line-height:1.55; }
+.honors-detail-back {
+  min-height:44px;
+  padding:10px 14px;
+  font-size:14px;
+}
+.honors-detail-back svg { flex:none; }
+.honors-detail-heading {
+  margin-block:clamp(22px,3vw,40px) clamp(20px,3vw,34px);
+  padding-inline-start:clamp(14px,2vw,22px);
+  border-inline-start:4px solid var(--orange);
+}
+.honors-detail-heading h1 {
+  max-width:28ch;
+  color:var(--blue);
+  font-size:clamp(31px,4vw,56px);
+  font-weight:900;
+  line-height:1.12;
+  letter-spacing:-.032em;
+  overflow-wrap:anywhere;
+  text-wrap:pretty;
+}
+.honors-detail-overview {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:start;
+  gap:clamp(20px,3vw,36px);
+}
+.honors-detail-overview:has(.honors-detail-cover):has(.honors-detail-story) {
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+}
+.honors-detail-frame {
+  display:grid;
+  place-items:center;
+  min-width:0;
+  margin:0;
+  overflow:hidden;
+  border-radius:24px;
+  background:#e6f2ff;
+}
+.honors-detail-frame:empty { display:none; }
+.honors-detail-frame:only-child { max-width:760px; }
+.honors-detail-cover {
+  width:100%;
+  max-height:560px;
+  object-fit:cover;
+}
+.honors-detail-story {
+  width:100%;
+  max-width:72ch;
+  min-width:0;
+  padding:clamp(20px,3vw,34px);
+  border-radius:24px;
+  background:#fff;
+  box-shadow:var(--shadow);
+  font-size:17px;
+  line-height:1.65;
+  overflow-wrap:anywhere;
+}
+.honors-detail-story h2 {
+  margin-block:24px 8px;
+  font-size:clamp(20px,2vw,25px);
+}
+.honors-detail-story h2:first-child { margin-top:0; }
+.honors-detail-story p { margin-bottom:14px; }
+.honors-detail-story > :last-child { margin-bottom:0; }
+.honors-detail-story table { display:block; max-width:100%; overflow:auto; }
+.honors-detail-photos:not(:has(img:not([hidden]))) { display:none; }
+.honors-detail-photos {
+  margin-top:clamp(28px,4vw,48px);
+  padding-top:clamp(20px,3vw,28px);
+  border-top:1px solid #d7e0ea;
+}
+.honors-detail-photos .article-gallery {
+  gap:clamp(14px,2vw,24px);
+  margin-block:16px 0;
+}
+.honors-detail-photos .article-gallery img { width:100%; margin:0; }
+.honors-detail-photos .article-gallery > p:only-child { max-width:760px; }
+@media (max-width:960px) {
+  .honors-grid.is-mosaic { column-count:2; }
+}
+@media (max-width:760px) {
+  .honors-grid.is-cards,
+  .honors-detail-overview:has(.honors-detail-cover):has(.honors-detail-story) {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .honors-detail-story { font-size:16px; }
+  .honors-detail-photos .article-gallery { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:570px) {
+  .honors-toolbar { display:grid; grid-template-columns:minmax(0,1fr); padding:14px; }
+  .honors-filters { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); }
+  .honors-search { grid-column:1 / -1; max-width:none; }
+  .honors-filter-trigger,.honors-search .inner-search input { font-size:16px; }
+  .honors-view-options button { flex:1; }
+  .honors-grid.is-mosaic { column-count:1; }
+  .is-cards .honors-card-photo { aspect-ratio:3 / 2; }
+  .honors-introduction { width:auto; }
+}

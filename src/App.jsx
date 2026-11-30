@@ -162,7 +162,7 @@ export default function App() {
     if (view.route === '/') applySeo({ path: '/' });
     else if (view.route === '/pesquisa/') applySeo({ title: 'Pesquisa', path: view.route, noindex: true });
     else if (view.route === '/previa-noticia/') applySeo({ title: 'Pré-visualização', path: view.route, noindex: true });
-    else if (view.status === 'ready' && page) applySeo({ title: page.seoTitle || page.title, description: page.seoDescription || page.excerpt, path: view.route });
+    else if (view.status === 'ready' && page) applySeo({ title: page.seoTitle || page.title, description: page.seoDescription || page.excerpt, path: view.route, noindex: page.noindex });
     else if (view.status === 'gone') applySeo({ title: 'Conteúdo removido', path: view.route, noindex: true });
     else if (view.status === 'error') applySeo({ title: 'Página indisponível', path: view.route, noindex: true });
     else applySeo({ title: 'Página não encontrada', path: view.route, noindex: true });
