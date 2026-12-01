@@ -8,7 +8,7 @@ import './serviceDetails.css';
 
 export const servicePaths = new Set([
   '/encaminhamento-ao-mercado-de-trabalho/','/cadastro-de-interesse/',
-  '/cursos-a-distancia/','/psg/',
+  '/cursos-a-distancia/',
 ]);
 const details = {
   '/encaminhamento-ao-mercado-de-trabalho/': {
@@ -55,46 +55,10 @@ const details = {
     actions:[{label:'Explorar cursos EAD',href:'https://www.ead.senac.br/',primary:true},{label:'Cursos presenciais',href:links.courses}],
     aside:{title:'Estude de onde estiver',text:'Consulte a oferta, os requisitos e as condições de matrícula na plataforma de cursos a distância do Senac.'},
   },
-  '/psg/': {
-    image:'79629.png', split:true,
-    description:'Conheça o Programa Senac de Gratuidade e consulte a programação de formação profissional gratuita.',
-    actions:[{label:'Consultar editais PSG',href:'/editais-psg/',primary:true},{label:'Consultar resultados',href:'/resultados-psg/'}],
-  },
 };
 const FACT_ICONS={people:People,location:Location,briefcase:Briefcase,monitor:Monitor,book:Book1,wallet:EmptyWallet,document:DocumentText};
 const STEP_ICONS=[Teacher,Book1,DocumentText];
-const stepsTitle=path=>path==='/cadastro-de-interesse/'||path==='/psg/'?'Como funciona':path==='/cursos-a-distancia/'?'Opções de formação':'Como participar';
-
-function PsgContent() {
-  return (
-    <div className="psg-guide">
-      <section aria-labelledby="psg-about">
-        <h2 id="psg-about">Sobre o programa</h2>
-        <div>
-          <p>O Programa Senac de Gratuidade oferece cursos gratuitos de formação inicial e continuada e cursos técnicos de nível médio para pessoas de baixa renda.</p>
-          <p>Podem participar estudantes, pessoas que já concluíram a educação básica e trabalhadores, empregados ou desempregados, conforme os critérios do edital de cada curso.</p>
-        </div>
-      </section>
-
-      <section aria-labelledby="psg-enrollment">
-        <h2 id="psg-enrollment">Como se inscrever</h2>
-        <div>
-          <p>Consulte os <a href={routeHref(links.notices)}>editais do PSG</a> para encontrar um curso na sua unidade. Confira os requisitos, os documentos e o prazo para se inscrever.</p>
-          <p>Durante o prazo de inscrição, preencha seu cadastro no portal. As vagas seguem a ordem de inscrição prevista no edital.</p>
-          <ActionLink href={links.psgSignup} target="_blank" rel="noopener noreferrer" arrow>Fazer pré-inscrição</ActionLink>
-          <p className="psg-apprenticeship"><strong>Aprendizagem Profissional Comercial</strong><br/>Nessa modalidade, a empresa faz a inscrição do aprendiz.</p>
-        </div>
-      </section>
-
-      <section aria-labelledby="psg-results">
-        <h2 id="psg-results">Resultado e matrícula</h2>
-        <div>
-          <p>Depois do encerramento das inscrições, consulte o <a href={routeHref(links.results)}>resultado da seleção</a>. Se você for convocado, leve os documentos exigidos à unidade indicada no edital para concluir a matrícula.</p>
-        </div>
-      </section>
-    </div>
-  );
-}
+const stepsTitle=path=>path==='/cadastro-de-interesse/'?'Como funciona':path==='/cursos-a-distancia/'?'Opções de formação':'Como participar';
 
 // Páginas de serviço no mesmo formato da página do curso: banner com foto, selo, dados-chave e ações;
 // depois as etapas, o aviso e o atendimento em seções de coluna única.
@@ -127,7 +91,7 @@ export default function ServiceDetails({page}) {
       </div>
     </header>
 
-    {page.path==='/psg/' ? <PsgContent/> : <div className="course-page-body">
+    <div className="course-page-body">
       <div className="course-page-main">
         <section className="course-page-section" aria-labelledby="service-steps-title">
           <h2 id="service-steps-title">{stepsTitle(page.path)}</h2>
@@ -161,6 +125,6 @@ export default function ServiceDetails({page}) {
           </div>
         </section>
       </div>
-    </div>}
+    </div>
   </div>;
 }

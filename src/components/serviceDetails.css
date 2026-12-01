@@ -1,4 +1,4 @@
-/* Páginas de serviço (Banco de Oportunidades, Cadastro de interesse, EAD, PSG): usam o layout da página do curso
+/* Páginas de serviço (Banco de Oportunidades, Cadastro de interesse, EAD): usam o layout da página do curso
    (courseDetail.css) e acrescentam só as ações do banner, as etapas e o card de atendimento. */
 .service-detail { padding-bottom:76px; }
 .service-detail .course-page-banner-image { object-position:center 30%; }
@@ -46,42 +46,6 @@
 .service-contact-lines svg { flex:none; color:var(--orange); }
 .service-contact-lines a { color:var(--blue); font-weight:700; }
 .service-contact-actions { display:flex; flex-direction:column; gap:10px; flex:0 1 auto; }
-
-.psg-guide {
-  margin-top: clamp(40px, 5vw, 72px);
-}
-.psg-guide > section {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-.psg-guide > section > div { grid-column: 2 / -1; max-width: 72ch; }
-.psg-guide > section + section {
-  margin-top: 32px;
-  padding-top: 32px;
-  border-top: 1px solid #cfdae5;
-}
-.psg-guide h2 {
-  color: var(--blue);
-  font-size: clamp(22px, 2vw, 28px);
-  line-height: 1.25;
-}
-.psg-guide p { color: #3e5a71; font-size: 16px; line-height: 1.7; }
-.psg-guide p + p { margin-top: 12px; }
-.psg-guide p a, .psg-guide strong { color: var(--blue); font-weight: 700; }
-.psg-guide a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-.psg-guide .button { margin: 20px 0 0; }
-.psg-guide .psg-apprenticeship {
-  margin-top: 24px;
-  padding-inline-start: 16px;
-  border-inline-start: 3px solid var(--orange);
-  font-size: 15px;
-}
-@media (max-width: 767px) {
-  .psg-guide > section { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .psg-guide > section > div { grid-column: 1; }
-  .psg-guide > section + section { margin-top: 24px; padding-top: 24px; }
-}
 
 @media (hover:hover) {
   .service-text-link:hover svg { transform:translateX(3px); }

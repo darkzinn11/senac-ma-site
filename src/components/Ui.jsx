@@ -6,7 +6,7 @@ import { asset } from '../data/content';
 
 // Os pictogramas usados no layout aprovado continuam sendo os SVGs originais do Figma.
 const originalIcons = {
-  chevron:'1b387.svg', chevronLeft:'90a4e.svg',
+  chevron:'1b387.svg', chevronLeft:'90a4e.svg', chevronLeftOrange:'90a4e-orange.svg',
   search:'d8b45.svg', searchWhite:'9f4c4.svg', cap:'22d34.svg', clock:'cbaca.svg',
   facebook:'053d5.svg', instagram:'a2dbe.svg', youtube:'cce85.svg',
 };

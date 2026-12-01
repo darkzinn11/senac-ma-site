@@ -17,6 +17,7 @@ import { unitContactHtml } from './unitContact';
 import CourseCatalog from './CourseCatalog';
 import CourseDetail from './CourseDetail';
 import ServiceDetails, { servicePaths } from './ServiceDetails';
+import PsgPage from './PsgPage';
 import { ActionLink, Icon, noFinalPeriod } from './Ui';
 import './portalPages.css';
 import './articlePage.css';
@@ -769,6 +770,7 @@ export default function PortalPages({page,path}) {
       page.path==='/fale-conosco/' ? <ContactPage page={page}/> :
       page.path===HONORS_PATH ? <HonorsGallery page={page}/> :
       page.parent===HONORS_PATH ? <HonorDetail page={page}/> :
+      page.path===links.psg ? <PsgPage page={page}/> :
       servicePaths.has(page.path) ? <ServiceDetails page={page}/> :
       isNotices(page.path) ? <><Intro page={page}/><NoticesPage kind={page.path==='/resultados-psg/'?'results':'psg'}/></> :
       page.path==='/institucional/missao-e-visao/' ? <MissionVisionPage page={page}/> :
