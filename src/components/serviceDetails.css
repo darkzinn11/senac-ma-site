@@ -13,12 +13,10 @@
 .service-hero-actions .button,.service-contact-actions .button { min-height:52px; padding:11px 20px; font-size:15px; gap:10px; }
 .button.service-hero-secondary { background:white; color:var(--blue); }
 .button.service-hero-secondary.is-light { background:#eaf3fb; }
-.button.service-hero-secondary svg { transition:transform .25s ease; }
 /* Hover igual ao do botão laranja (sobe 2px e a seta avança), só escurecendo o próprio fundo em vez de ficar laranja. */
 @media (hover:hover) {
   .button.service-hero-secondary:not(:disabled):hover { background-color:#eaf3fb; color:var(--blue); }
   .button.service-hero-secondary.is-light:not(:disabled):hover { background-color:#dcebf9; }
-  .button.service-hero-secondary:not(:disabled):hover svg { transform:translateX(4px); }
 }
 
 /* Entradas com foto (Banco de Oportunidades): mesmo card da home, três por linha. */

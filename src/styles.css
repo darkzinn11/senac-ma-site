@@ -41,6 +41,11 @@ button { color:inherit; }
 .skip-link { position:fixed; top:10px; left:10px; z-index:100; padding:12px 20px; color:white; background:var(--blue); transform:translateY(-150%); border-radius:10.4px; }
 .skip-link:focus { transform:translateY(0); }
 .icon { display:block; width:20px; height:20px; flex:none; color:inherit; }
+.action-arrow {
+  background-color:currentColor;
+  -webkit-mask:url(/assets/figma/d85ac.svg) center / contain no-repeat;
+  mask:url(/assets/figma/d85ac.svg) center / contain no-repeat;
+}
 .button {
   display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px;
   padding:12px 16px; border:0; border-radius:15.6px;

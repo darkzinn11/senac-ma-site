@@ -121,7 +121,7 @@ export default function ServiceDetails({page}) {
           </ul>}
           {main&&<div className="service-hero-actions">
             <ActionLink href={main.href} arrow>{main.label}</ActionLink>
-            {others[0]&&<a className="button service-hero-secondary" href={others[0].href}>{others[0].label}<ArrowRight size={18} variant="Linear" color="currentColor"/></a>}
+            {others[0]&&<ActionLink className="service-hero-secondary" href={others[0].href} arrow>{others[0].label}</ActionLink>}
           </div>}
         </div>
       </div>
@@ -156,7 +156,7 @@ export default function ServiceDetails({page}) {
             </div>
             <div className="service-contact-actions">
               <ActionLink href={main.href} arrow>{main.label}</ActionLink>
-              {others.slice(1).map(action=><a href={action.href} key={action.href} className="button service-hero-secondary is-light">{action.label}<ArrowRight size={18} variant="Linear" color="currentColor"/></a>)}
+              {others.slice(1).map(action=><ActionLink href={action.href} key={action.href} className="service-hero-secondary is-light" arrow>{action.label}</ActionLink>)}
             </div>
           </div>
         </section>
