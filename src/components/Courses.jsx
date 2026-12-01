@@ -75,8 +75,8 @@ export default function Courses({ courses, searched, filters, onReset, loading=f
         </a>)}
       </div>
       <div className="course-controls">
-        <button className="course-arrow course-previous" disabled={position.start} onClick={() => move(-1)} aria-label="Cursos anteriores"><Icon name="chevronLeft" /></button>
-        <button className="course-arrow course-next" disabled={position.end} onClick={() => move(1)} aria-label="Próximos cursos"><Icon name="chevronLeft" /></button>
+        <button className="course-arrow course-previous" disabled={position.start} onClick={() => move(-1)} aria-label="Cursos anteriores"><Icon name="chevronLeftOrange" /></button>
+        <button className="course-arrow course-next" disabled={position.end} onClick={() => move(1)} aria-label="Próximos cursos"><Icon name="chevronLeftOrange" /></button>
       </div>
       {snapCount>1&&<div className="course-pagination" aria-label="Navegação do carrossel de cursos">
         {Array.from({length:snapCount},(_,i)=><button key={i} type="button" className={i===activeIndex?'is-active':''}

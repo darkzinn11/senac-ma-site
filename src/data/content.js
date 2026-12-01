@@ -57,7 +57,7 @@ export const services = [
   { title:'Banco de Oportunidades', image:'ff2a6.png', href:links.opportunities },
   { title:'Cadastro de interesse', image:'966ba.png', href:'https://acic.ma.senac.br/' },
   { title:'Cursos à Distância', image:'dbc66.png', href:'https://www.ead.senac.br/' },
-  { title:'Programa Senac de Gratuidade', image:'79629.png', href:'https://www.portal-psg.ma.senac.br/#/programa-senac-de-gratuidade' },
+  { title:'Programa Senac de Gratuidade', image:'79629.png', href:links.psg },
 ];
 export const notices = [
   { title:'Programa Senac de Gratuidade', image:'53fc9.png', href:links.notices },
@@ -115,9 +115,8 @@ export const navigation = [
   ] },
   { label:'Para você', items:[
     { label:'Cursos', href:links.courses },
-    { label:'PSG – Programa Senac de Gratuidade', href:'https://www.portal-psg.ma.senac.br/#/programa-senac-de-gratuidade', items:[
+    { label:'PSG – Programa Senac de Gratuidade', href:links.psg, items:[
       { label:'O que é o PSG?', href:links.psg },
-      { label:'Inscrição', href:'https://psg.ma.senac.br/Inscrevase.aspx' },
       { label:'Editais', href:links.notices },
       { label:'Resultados de Editais', href:links.results },
     ] },

@@ -223,10 +223,10 @@ export default function BannerCarousel({ slides, label, variant = 'hero', initia
     </> : <div className="course-controls">
       {/* Slider dentro do grid: mesmos botões do carrossel de cursos. */}
       <button className="course-arrow course-previous" onClick={() => { pendingTarget.current = null; change(-1); }} aria-label={'Banner anterior — ' + label}>
-        <Icon name="chevronLeft" />
+        <Icon name="chevronLeftOrange" />
       </button>
       <button className="course-arrow course-next" onClick={() => { pendingTarget.current = null; change(1); }} aria-label={'Próximo banner — ' + label}>
-        <Icon name="chevronLeft" />
+        <Icon name="chevronLeftOrange" />
       </button>
     </div>}
     {variant !== 'hero' && slides.length > 1 && <div className="course-pagination banner-pagination" aria-label="Escolher banner">

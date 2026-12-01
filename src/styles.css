@@ -119,12 +119,12 @@ button { color:inherit; }
   .nav-dropdown .has-sub:hover > .nav-sub,.nav-dropdown .has-sub:focus-within > .nav-sub { display:block; }
 }
 .header-actions { display:flex; gap:8px; align-items:center; margin-left:28px; }
-.site-search { display:flex; width:245px; height:44px; gap:12px; padding:0 16px; align-items:center; border:1px solid rgb(0 75 141 / 50%); border-radius:15.6px; background:white; }
+.site-search { display:flex; width:245px; height:44px; gap:12px; padding:0 16px; align-items:center; border:1px solid #e3e6ea; border-radius:15.6px; background:white; }
 .site-search button { padding:0; border:0; background:transparent; flex:none; color:var(--blue); }
 .site-search .icon { width:24px; height:24px; }
 .site-search .site-search-icon { width:18px; height:18px; display:block; flex:none; color:#004b8d; }
 .site-search input { width:100%; min-width:0; border:0; background:transparent; outline:none; font-size:16px; }
-.site-search:focus-within { box-shadow:0 0 0 2px var(--blue); }
+.site-search:focus-within { box-shadow:none; border-color:#d7dce2; }
 .site-search input::placeholder { color:#878b8f; }
 .student-link { height:44px; min-height:44px; padding:11px; white-space:nowrap; color:white; }
 .menu-toggle { display:none; }
@@ -202,8 +202,8 @@ button { color:inherit; }
 .course-button { width:100%; min-height:58.03px; margin-top:auto; border-radius:19.68px; font-size:20.18px; line-height:30.28px; padding:12px; }
 .course-button .icon { width:13px; height:12px; }
 .course-controls { position:absolute; left:0; right:0; top:267px; height:0; pointer-events:none; }
-.course-arrow { display:grid; place-items:center; width:54px; height:54px; position:absolute; border:0; background:var(--orange); color:white; border-radius:50%; box-shadow:0 4px 12px rgb(12 49 86 / 10%); pointer-events:auto; }
-.course-arrow .icon { width:27px; height:27px; color:white; filter:none; }
+.course-arrow { display:grid; place-items:center; width:54px; height:54px; position:absolute; border:0; background:#fff; color:var(--orange); border-radius:50%; box-shadow:0 4px 12px rgb(12 49 86 / 10%); pointer-events:auto; }
+.course-arrow .icon { width:27px; height:27px; color:var(--orange); filter:none; }
 .course-previous { left:-72px; }
 .course-next { right:-72px; }
 .course-next .icon { transform:rotate(180deg); }
