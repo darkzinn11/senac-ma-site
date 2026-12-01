@@ -2,7 +2,8 @@ import { ApiError, getJSON, mediaUrl, query } from './client';
 import {
   adaptContent, adaptNews, adaptNewsItem, adaptPage, adaptUnit, brief, displayPageTitle, textOf,
 } from './adapters';
-import { normalizePath, virtualPages } from '../data/portalRoutes';
+import { HONORS_PATH, normalizePath, virtualPages } from '../data/portalRoutes';
+import { sentenceCase } from '../utils/sentenceCase';
 
 const API = '/v1/public';
 const ROUTE_TTL = 30 * 1000;
@@ -58,9 +59,36 @@ export async function listUnits() {
   const response = await getJSON(`${API}/units` + query({ per_page: 100 }));
   return (response.data || []).map(adaptUnit);
 }
+export async function listPages({ parentPath, page, perPage = 100, q = '' }) {
+  const response = await getJSON(`${API}/pages` + query({ parent_path: parentPath, page, per_page: perPage, q }));
+  return paged(response, item => ({ id: item.id, kind: 'page', title: sentenceCase(item.title),
+    path: item.path, cover: mediaUrl(item.cover_image_url), coverAlt: item.cover_image_alt || '',
+    summary: item.seo_description || '', excerpt: '' }));
+}
 export async function listChildPages(parentPath) {
-  const response = await getJSON(`${API}/pages` + query({ parent_path: parentPath, per_page: 100 }));
-  return (response.data || []).map(item => ({ id: item.id, kind: 'page', title: item.title, path: item.path, cover: mediaUrl(item.cover_image_url), excerpt: '' }));
+  return (await listPages({parentPath})).items;
+}
+export async function listHonors() {
+  const parentPath = HONORS_PATH;
+  const first = await listPages({ parentPath, page: 1 });
+  const remaining = await Promise.all(Array.from(
+    { length: Math.max(0, first.totalPages - 1) },
+    (_, index) => listPages({ parentPath, page: index + 2 }),
+  ));
+  const items = [first, ...remaining].flatMap(result => result.items);
+  const honors = [];
+  // A listagem pública pode omitir a descrição. Consulte as fichas em lotes para obter os dados do acervo.
+  const batchSize = 8;
+  for (let offset = 0; offset < items.length; offset += batchSize) {
+    const batch = await Promise.all(items.slice(offset, offset + batchSize).map(async item => {
+      const detail = item.summary ? null : await resolveRoute(item.path).catch(() => null);
+      const summary = item.summary || detail?.page?.seoDescription || '';
+      const metadata = /^(.+?)\s*·\s*(\d{4})$/u.exec(summary.trim());
+      return metadata ? { ...item, summary, category: metadata[1], year: metadata[2] } : item;
+    }));
+    honors.push(...batch);
+  }
+  return honors;
 }
 export async function loadSettings() {
   const settings = await getJSON(`${API}/settings`);

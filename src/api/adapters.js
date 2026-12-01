@@ -3,6 +3,7 @@
 import { mediaUrl } from './client';
 import { courseStatus } from '../data/courseApi';
 import { normalizePath } from '../data/portalRoutes';
+import { sentenceCase } from '../utils/sentenceCase';
 
 export const textOf = (html) => {
   if (!html) return '';
@@ -51,8 +52,8 @@ export function adaptPage(data, unit = null) {
   return {
     id: data.id, kind: 'page', title: displayPageTitle(data.title, data.path), slug: data.slug, path: data.path, parent: data.parent_path || null,
     excerpt: unit ? brief(unit.description) : '', html: data.content_html || '', ...htmlToBlocks(data.path === '/fale-conosco/' ? data.content_html : ''),
-    children: (data.children || []).map(child => ({ id: child.path, title: child.title, path: child.path })),
-    cover, image: cover, unit,
+    children: (data.children || []).map(child => ({ id: child.path, title: sentenceCase(child.title), path: child.path })),
+    cover, image: cover, coverAlt: data.cover_image_alt || '', unit,
     seoTitle: data.seo_title ? displayPageTitle(data.seo_title, data.path) : '', seoDescription: data.seo_description || '',
   };
 }

@@ -1,6 +1,10 @@
 // Helpers de rota do site. Os conteúdos (páginas, notícias, cursos, editais) vêm da API pública (src/api);
 // aqui ficam só funções puras e as páginas "virtuais" que não existem no CMS.
+export const HONORS_PATH = '/institucional/homenagens/';
 export const virtualPages = [
+  {id:'honors-gallery',kind:'page',parent:'/institucional/',path:HONORS_PATH,title:'Galeria de homenagens',
+    excerpt:'Conheça as homenagens recebidas pelo Senac Maranhão e a história de cada reconhecimento.',
+    html:'',children:[],noindex:true},
   {id:'service-interest',kind:'page',parent:null,path:'/cadastro-de-interesse/',title:'Cadastro de interesse',
     excerpt:'Demonstre seu interesse em um curso do Senac Maranhão ou sugira uma nova formação.',html:'',children:[]},
   {id:'service-ead',kind:'page',parent:null,path:'/cursos-a-distancia/',title:'Cursos a distância',

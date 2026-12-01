@@ -1,13 +1,13 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowRight2 as ArrowUpRight, Book as BookOpen, Calendar as CalendarDays, ArrowRight2 as ChevronRight, Buildings2, ClipboardText as ClipboardList, DocumentText as FileText, Teacher as GraduationCap, Location as MapPin, SearchNormal1 as Search, Clock, Copy, TickCircle } from 'iconsax-react';
-import { isCatalog, isNews, isNotices, localHref } from '../data/portalRoutes';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowRight2 as ArrowUpRight, Book as BookOpen, Calendar as CalendarDays, ArrowRight2 as ChevronRight, Buildings2, ClipboardText as ClipboardList, DocumentText as FileText, Teacher as GraduationCap, Location as MapPin, SearchNormal1 as Search, Clock, Copy, Element3, Gallery, MedalStar, RowVertical, TickCircle } from 'iconsax-react';
+import { HONORS_PATH, isCatalog, isNews, isNotices, localHref } from '../data/portalRoutes';
 import { asset, links } from '../data/content';
 import { publicUrl, routeHref } from '../data/basePath';
 import { courseVisual } from '../data/courseVisuals';
 import { courseStatus } from '../data/courseApi';
 import useAsync from '../api/useAsync';
 import { useSiteData } from '../api/SiteData';
-import { listChildPages, listNews, listNotices, listResults, listUnits } from '../api/content';
+import { listChildPages, listHonors, listNews, listNotices, listResults, listUnits } from '../api/content';
 import Html, { sanitizeHtml } from './Html';
 import { shapeContent } from './contentShape';
 import Breadcrumb from './PageBreadcrumb';
@@ -17,11 +17,12 @@ import { unitContactHtml } from './unitContact';
 import CourseCatalog from './CourseCatalog';
 import CourseDetail from './CourseDetail';
 import ServiceDetails, { servicePaths } from './ServiceDetails';
-import { ActionLink, noFinalPeriod } from './Ui';
+import { ActionLink, Icon, noFinalPeriod } from './Ui';
 import './portalPages.css';
 import './articlePage.css';
 import './missionPage.css';
 import './adminPage.css';
+import './honorsPage.css';
 
 const fold = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const prettyDate = value => value ? new Date(value).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}) : '';
@@ -320,6 +321,268 @@ function NewsListing({page}) {
   </>;
 }
 
+const HONORS_PAGE_SIZE = 12;
+function HonorCard({item}) {
+  const titleId = useId();
+  return <a className="honors-card" href={dest(item.path)} aria-labelledby={titleId}>
+    <div className="honors-card-photo">
+      <TileImage src={item.cover} alt={item.coverAlt} fallback={
+        <MedalStar size={40} variant="Linear" color="currentColor" aria-hidden="true"/>
+      }/>
+    </div>
+    <div className="honors-card-copy">
+      <h2 id={titleId}>{item.title}</h2>
+      {item.summary && <p>{item.summary}</p>}
+    </div>
+  </a>;
+}
+
+function HonorFilter({label, name, value, options, allLabel, onChange}) {
+  const id = useId();
+  const [placement, setPlacement] = useState(null);
+  const open = placement !== null;
+  const field = useRef(null);
+  const trigger = useRef(null);
+  const list = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const selected = list.current?.querySelector('[aria-selected="true"]');
+    selected?.focus({preventScroll: true});
+    selected?.scrollIntoView({block: 'nearest'});
+    function closeOutside(event) {
+      if (!field.current?.contains(event.target)) setPlacement(null);
+    }
+    document.addEventListener('pointerdown', closeOutside);
+    return () => document.removeEventListener('pointerdown', closeOutside);
+  }, [open]);
+
+  function showOptions() {
+    const rect = trigger.current.getBoundingClientRect();
+    const above = rect.top - (document.querySelector('.navigation-shell')?.getBoundingClientRect().bottom || 0) - 16;
+    const below = document.documentElement.clientHeight - rect.bottom - 16;
+    const preferAbove = below < Math.min(230, 16 + (options.length + 1) * 44) && above > below;
+    setPlacement({above: preferAbove, height: Math.max(80, preferAbove ? above : below)});
+  }
+
+  function close() {
+    trigger.current?.focus({preventScroll: true});
+    setPlacement(null);
+  }
+
+  function handleKeys(event) {
+    if (open && event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      close();
+      return;
+    }
+    if (open && event.key === 'Tab') {
+      close();
+      return;
+    }
+
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    if (!open) {
+      showOptions();
+      return;
+    }
+
+    const choices = [...list.current.querySelectorAll('[role="option"]')];
+    const index = choices.indexOf(event.target);
+    const next = {
+      ArrowDown: Math.min(index + 1, choices.length - 1),
+      ArrowUp: Math.max(index - 1, 0),
+      Home: 0,
+      End: choices.length - 1,
+    }[event.key];
+    choices[next]?.focus();
+  }
+
+  return <div className={'honors-filter honors-filter-' + name} ref={field}
+    onKeyDown={handleKeys} onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setPlacement(null);
+    }}>
+    <span id={id + '-label'}>{label}</span>
+    <button type="button" ref={trigger} className="honors-filter-trigger"
+      aria-labelledby={id + '-label ' + id + '-value'} aria-haspopup="listbox"
+      aria-expanded={open} aria-controls={id + '-options'} onClick={() => open ? close() : showOptions()}>
+      <span id={id + '-value'}>{value || allLabel}</span><Icon name="chevron"/>
+    </button>
+    <ul id={id + '-options'} ref={list} role="listbox" aria-labelledby={id + '-label'}
+      className="honors-filter-options" hidden={!open} data-above={placement?.above}
+      style={placement ? {'--filter-space': placement.height + 'px'} : undefined}>
+      {['', ...options].map(option => <li key={option} role="presentation">
+        <button type="button" role="option" className="honors-filter-option" tabIndex={-1}
+          aria-selected={value === option} onClick={() => {
+            onChange(name, option);
+            close();
+          }}>
+          <span>{option || allLabel}</span>
+          {value === option && <TickCircle size={17} variant="Linear" color="currentColor" aria-hidden="true"/>}
+        </button>
+      </li>)}
+    </ul>
+  </div>;
+}
+
+function HonorsGallery({page}) {
+  const [filters, setFilters] = useState({search: '', category: '', year: ''});
+  const [view, setView] = useState('cards');
+  const [visibleCount, setVisibleCount] = useState(HONORS_PAGE_SIZE);
+  const [attempt, setAttempt] = useState(0);
+  const searchInput = useRef(null);
+  const searchId = useId();
+  const list = useAsync(listHonors, [attempt]);
+  const items = list.data || [];
+  const categories = [...new Set(items.map(item => item.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  const years = [...new Set(items.map(item => item.year).filter(Boolean))].sort((a, b) => Number(b) - Number(a));
+  const query = fold(filters.search.trim());
+  const filtered = Boolean(query || filters.category || filters.year);
+  const results = items.filter(item => (!query || fold(item.title).includes(query))
+    && (!filters.category || item.category === filters.category)
+    && (!filters.year || item.year === filters.year));
+  const resultLabel = results.length === 1 ? '1 homenagem' : `${results.length} homenagens`;
+
+  function changeFilter(name, value) {
+    setFilters(current => ({ ...current, [name]: value }));
+    setVisibleCount(HONORS_PAGE_SIZE);
+  }
+
+  function clearFilters() {
+    setFilters({search: '', category: '', year: ''});
+    setVisibleCount(HONORS_PAGE_SIZE);
+    searchInput.current?.focus();
+  }
+  return <div className="honors-page">
+    <Breadcrumb page={page}/>
+    <header className="honors-heading">
+      <h1>{page.title}</h1>
+      <p>{page.seoDescription || page.excerpt || 'Conheça as homenagens recebidas pelo Senac Maranhão e a história de cada reconhecimento.'}</p>
+    </header>
+    {page.html && <Html html={page.html} className="inner-prose honors-introduction"/>}
+    <section className="honors-collection" aria-label="Homenagens recebidas">
+      <div className="honors-toolbar">
+        <div className="honors-filters" role="group" aria-label="Filtros do acervo">
+          <div className="honors-search">
+            <label htmlFor={searchId}>Buscar no acervo</label>
+            <div className="inner-search">
+              <Search size={20} variant="Linear" color="currentColor" aria-hidden="true"/>
+              <input ref={searchInput} id={searchId} type="search" name="search" placeholder="Nome da homenagem"
+                value={filters.search} onChange={event => changeFilter('search', event.target.value)}/>
+            </div>
+          </div>
+          {categories.length > 0 && <HonorFilter label="Categoria" name="category" value={filters.category}
+            options={categories} allLabel="Todas" onChange={changeFilter}/>}
+          {years.length > 0 && <HonorFilter label="Ano" name="year" value={filters.year}
+            options={years} allLabel="Todos" onChange={changeFilter}/>}
+        </div>
+        <div className="honors-view">
+          <span id="honors-view-label">Visualização</span>
+          <div className="honors-view-options" role="group" aria-labelledby="honors-view-label">
+            <button type="button" aria-pressed={view === 'cards'} onClick={() => setView('cards')}>
+              <RowVertical size={20} variant="Linear" color="currentColor" aria-hidden="true"/>
+              Cartões
+            </button>
+            <button type="button" aria-pressed={view === 'mosaic'} onClick={() => setView('mosaic')}>
+              <Element3 size={20} variant="Linear" color="currentColor" aria-hidden="true"/>
+              Mosaico
+            </button>
+          </div>
+        </div>
+      </div>
+      <div className="honors-results-bar">
+        <p className="honors-result-count" role="status">
+          {list.status === 'loading'
+            ? <span className="sr-only">Carregando homenagens</span>
+            : list.status === 'ready' && resultLabel}
+        </p>
+        {filtered && <button type="button" className="button button-outline honors-clear" onClick={clearFilters}>
+          Limpar filtros
+        </button>}
+      </div>
+      {results.length > 0 && <ul className={`honors-grid is-${view}`} role="list">
+        {results.slice(0, visibleCount).map(item => <li key={item.path}><HonorCard item={item}/></li>)}
+      </ul>}
+      {list.status === 'loading' && <div className={`honors-grid is-${view}`} aria-hidden="true">
+        {[1, 2, 3].map(item => <div className="honors-card" key={item}>
+          <div className="honors-card-photo skeleton-block"/>
+          <div className="honors-card-copy">
+            <div className="honors-placeholder-title skeleton-block"/>
+            <div className="honors-placeholder-summary skeleton-block"/>
+          </div>
+        </div>)}
+      </div>}
+      {list.status === 'error' && <div className="honors-state">
+        <p role="alert">Não foi possível carregar as homenagens agora.</p>
+        <button type="button" className="button button-soft" onClick={() => setAttempt(current => current + 1)}>Tentar novamente</button>
+      </div>}
+      {list.status === 'ready' && !results.length && <div className="honors-state">
+        <Gallery size={36} variant="Linear" color="currentColor" aria-hidden="true"/>
+        {filtered ? <>
+          <h2>Nenhuma homenagem encontrada</h2>
+          <p>Altere a busca ou os filtros para consultar outros registros.</p>
+        </> : <>
+          <h2>A galeria está sendo preparada</h2>
+          <p>As fotos e histórias das homenagens serão publicadas aqui.</p>
+        </>}
+      </div>}
+      {results.length > visibleCount && <div className="inner-list-actions">
+        <button type="button" className="button button-soft" onClick={() => setVisibleCount(current => current + HONORS_PAGE_SIZE)}>
+          Carregar mais homenagens
+        </button>
+      </div>}
+    </section>
+  </div>;
+}
+
+function splitHonorContent(html) {
+  const body = groupImages(html);
+  if (!body.includes('article-gallery')) return { body };
+
+  const doc = new DOMParser().parseFromString(sanitizeHtml(body), 'text/html');
+  const gallery = doc.body.lastElementChild;
+  if (!gallery?.classList.contains('article-gallery')) return { body };
+
+  // Destaque a galeria final sem deslocar fotos que fazem parte do texto.
+  const heading = gallery.previousElementSibling;
+  const range = doc.createRange();
+  range.setStartBefore(heading?.matches('h2,h3') ? heading : gallery);
+  range.setEndAfter(gallery);
+  const contentAfter = doc.createRange();
+  contentAfter.setStartAfter(gallery);
+  contentAfter.setEnd(doc.body, doc.body.childNodes.length);
+  if (contentAfter.toString().trim()) return { body };
+
+  const photos = doc.createElement('div');
+  photos.append(range.extractContents());
+  return { body: doc.body.innerHTML.trim(), photos: photos.innerHTML };
+}
+
+function HonorDetail({page}) {
+  const cover = safeImage(page.cover);
+  const {body, photos} = useMemo(() => splitHonorContent(page.html), [page.html]);
+  return <article className="honors-detail">
+    <a className="button button-soft honors-detail-back" href={routeHref(HONORS_PATH)}>
+      <ArrowLeft size={18} variant="Linear" color="currentColor" aria-hidden="true"/>
+      Voltar à galeria
+    </a>
+    <header className="honors-detail-heading">
+      <h1>{page.title}</h1>
+    </header>
+    {(cover || body) && <div className="honors-detail-overview">
+      {cover && <figure className="honors-detail-frame">
+        <TileImage className="honors-detail-cover" src={cover} alt={page.coverAlt} eager/>
+      </figure>}
+      {body && <Html html={body} className="inner-prose honors-detail-story"/>}
+    </div>}
+    {photos && <section className="honors-detail-photos" aria-label="Fotos da homenagem">
+      <Html html={photos}/>
+    </section>}
+  </article>;
+}
+
 const SHARE_TARGETS=[
   {name:'WhatsApp',icon:'whatsapp',href:(url,title)=>'https://wa.me/?text='+encodeURIComponent(title+' '+url)},
   {name:'X',icon:'x',href:(url,title)=>'https://twitter.com/intent/tweet?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(title)},
@@ -504,6 +767,8 @@ export default function PortalPages({page,path}) {
         <CourseCatalog/>
       </> :
       page.path==='/fale-conosco/' ? <ContactPage page={page}/> :
+      page.path===HONORS_PATH ? <HonorsGallery page={page}/> :
+      page.parent===HONORS_PATH ? <HonorDetail page={page}/> :
       servicePaths.has(page.path) ? <ServiceDetails page={page}/> :
       isNotices(page.path) ? <><Intro page={page}/><NoticesPage kind={page.path==='/resultados-psg/'?'results':'psg'}/></> :
       page.path==='/institucional/missao-e-visao/' ? <MissionVisionPage page={page}/> :

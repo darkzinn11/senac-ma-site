@@ -75,13 +75,12 @@ export function InstitutionalVideo() {
   if (highlight.enabled === false || !banner) return null;
   const id = highlight.videoId || videoId;
   const customPoster = highlight.videoId ? 'https://i.ytimg.com/vi/' + highlight.videoId : '';
-  return <section className="video-section senac80-section section-block has-banner" id="senac" aria-label="Senac 80 anos">
+  return <section className={'video-section senac80-section section-block has-banner' + (highlight.bannerMobileUrl ? ' has-mobile-banner' : '')} id="senac" aria-label="Senac 80 anos">
     <picture>
-      {highlight.bannerMobileUrl && <source media="(max-width: 768px)" srcSet={highlight.bannerMobileUrl} />}
+      {highlight.bannerMobileUrl && <source media="(max-width: 767px)" srcSet={highlight.bannerMobileUrl} />}
       <img className="senac80-background senac80-custom-banner" src={banner} alt={highlight.bannerAlt} />
     </picture>
     <div className="container senac80-inner">
-      <div className="senac80-brand-spacer" aria-hidden="true" />
       <div className="video-frame senac80-video-frame">
         {playing ? <iframe title="Senac 80 anos — vídeo institucional" src={'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1'}
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />

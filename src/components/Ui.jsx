@@ -6,7 +6,7 @@ import { asset } from '../data/content';
 
 // Os pictogramas usados no layout aprovado continuam sendo os SVGs originais do Figma.
 const originalIcons = {
-  arrow:'d85ac.svg', chevron:'1b387.svg', chevronLeft:'90a4e.svg',
+  chevron:'1b387.svg', chevronLeft:'90a4e.svg',
   search:'d8b45.svg', searchWhite:'9f4c4.svg', cap:'22d34.svg', clock:'cbaca.svg',
   facebook:'053d5.svg', instagram:'a2dbe.svg', youtube:'cce85.svg',
 };
@@ -20,6 +20,7 @@ const glyphs = { menu:HambergerMenu, close:CloseLinear };
 // Menu e fechar usam os ícones clássicos de traço, não as versões preenchidas.
 const glyphVariants = { menu:'Linear' };
 export function Icon({ name, className = '', ...props }) {
+  if (name === 'arrow') return <span className={'icon action-arrow ' + className} aria-hidden="true" {...props}/>;
   if (originalIcons[name]) return <img src={asset(originalIcons[name])} alt="" aria-hidden="true"
     className={'icon '+className} width="20" height="20" {...props}/>;
   const Glyph = glyphs[name];
